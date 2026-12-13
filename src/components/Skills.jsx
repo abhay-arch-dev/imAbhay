@@ -7,7 +7,7 @@ export default function Skills() {
       <div className="grid">
         {skills.map((g) => (
           <div key={g.category} className="card">
-            <h4>{g.category}</h4>
+            <h3>{g.category}</h3>
             <div className="chips">{g.items.map((i) => <span key={i} className="chip">{i}</span>)}</div>
           </div>
         ))}

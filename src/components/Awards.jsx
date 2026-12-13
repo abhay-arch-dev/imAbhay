@@ -8,7 +8,7 @@ export default function Awards() {
         {awards.map((a) => (
           <div key={a.title} className="card">
             <div className="icon">{a.icon}</div>
-            <h4>{a.title}</h4>
+            <h3>{a.title}</h3>
             <p className="muted">{a.description}</p>
           </div>
         ))}

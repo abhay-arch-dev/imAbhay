@@ -11,11 +11,11 @@
       "Web"
     ],
     "screenshots": [
-      "https://raw.githubusercontent.com/abhay-arch-dev/3d-games/HEAD/docs/screenshots/10-tv-games.png",
-      "https://raw.githubusercontent.com/abhay-arch-dev/3d-games/HEAD/docs/screenshots/04-tv-rolling.png",
-      "https://raw.githubusercontent.com/abhay-arch-dev/3d-games/HEAD/docs/screenshots/31-runner.png",
-      "https://raw.githubusercontent.com/abhay-arch-dev/3d-games/HEAD/docs/screenshots/41-dance.png",
-      "https://raw.githubusercontent.com/abhay-arch-dev/3d-games/HEAD/docs/screenshots/08-phone-controller.png"
+      "screenshots/3d-games-10-tv-games.webp",
+      "screenshots/3d-games-04-tv-rolling.webp",
+      "screenshots/3d-games-31-runner.webp",
+      "screenshots/3d-games-41-dance.webp",
+      "screenshots/3d-games-08-phone-controller.webp"
     ]
   },
   {
@@ -42,10 +42,10 @@
       "ADB"
     ],
     "screenshots": [
-      "https://raw.githubusercontent.com/abhay-arch-dev/debloat_android_customised/HEAD/docs/banner.png",
-      "https://raw.githubusercontent.com/abhay-arch-dev/debloat_android_customised/HEAD/docs/app-library.jpg",
-      "https://raw.githubusercontent.com/abhay-arch-dev/debloat_android_customised/HEAD/docs/clock-screensaver.png",
-      "https://raw.githubusercontent.com/abhay-arch-dev/debloat_android_customised/HEAD/docs/card.jpg"
+      "screenshots/debloat_android_customised-banner.webp",
+      "screenshots/debloat_android_customised-app-library.webp",
+      "screenshots/debloat_android_customised-clock-screensaver.webp",
+      "screenshots/debloat_android_customised-card.webp"
     ]
   },
   {

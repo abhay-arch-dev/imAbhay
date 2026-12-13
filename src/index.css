@@ -1,7 +1,7 @@
 :root { --primary:#64ffda; --background:#0a192f; --surface:#112240; --text:#ccd6f6; --muted:#8892b0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-body { font-family: 'Inter', system-ui, sans-serif; background: var(--background); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+body { font-family: 'Inter Variable', 'Inter', system-ui, sans-serif; background: var(--background); color: var(--text); line-height: 1.6; overflow-x: hidden; }
 a { color: inherit; text-decoration: none; }
 .accent { color: var(--primary); }
 .muted { color: var(--muted); }
@@ -19,7 +19,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
 .hero-text { flex: 1; }
 .hero-hi { color: var(--primary); font-family: monospace; margin-bottom: 16px; }
 .hero h1 { font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1.1; text-shadow: 1px 1px 0 #0e2a4a, 2px 2px 0 #133559, 3px 3px 0 #18406a, 6px 8px 18px rgba(0,0,0,.5); }
-.hero h3 { font-size: clamp(1.4rem, 5vw, 2.6rem); color: var(--muted); margin: 8px 0 18px; }
+.hero-title { font-weight: 700;  font-size: clamp(1.4rem, 5vw, 2.6rem); color: var(--muted); margin: 8px 0 18px; }
 .hero-tag { color: var(--muted); max-width: 560px; }
 .hero-actions { display: flex; gap: 16px; margin-top: 36px; flex-wrap: wrap; }
 .section { padding: 90px 0; }
@@ -36,7 +36,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
 .card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
   background: radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgba(255,255,255,.12), transparent 60%); }
 .card:hover::after { opacity: 1; }
-.card h4 { color: var(--text); margin-bottom: 12px; transform: translateZ(30px); }
+.card h3 { font-size: 1.05rem;  color: var(--text); margin-bottom: 12px; transform: translateZ(30px); }
 .icon { font-size: 2rem; margin-bottom: 8px; transform: translateZ(30px); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .chip { font-family: monospace; font-size: .78rem; color: var(--primary); background: rgba(100,255,218,.08); padding: 4px 10px; border-radius: 20px; }
@@ -104,11 +104,16 @@ footer { font-size: .85rem; }
 .preview { position: relative; aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; background: var(--background); border: 1px solid rgba(100,255,218,.15); }
 .preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s; }
 .preview img.on { opacity: 1; }
-.preview .dots { position: absolute; bottom: 6px; left: 0; right: 0; display: flex; justify-content: center; gap: 5px; }
-.preview .dots button { width: 7px; height: 7px; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,.45); cursor: pointer; }
-.preview .dots button.on { background: var(--primary); }
 .glimpse { display: block; }
 .glimpse iframe { position: absolute; top: 0; left: 0; width: 400%; height: 400%; border: 0; transform: scale(.25); transform-origin: 0 0; pointer-events: none; }
 .glimpse::after { content: ''; position: absolute; inset: 0; transition: background .2s; }
 .glimpse:hover::after { background: rgba(100,255,218,.08); }
 .visit-count { margin-left: .75rem; padding-left: .75rem; border-left: 1px solid var(--muted); }
+.preview .controls { position: absolute; bottom: 4px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 2px; }
+.preview .controls button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; color: var(--text); font-size: .6rem; }
+.preview .controls .dot::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.5); }
+.preview .controls .dot.on::before { background: var(--primary); }
+.glimpse-placeholder { position: absolute; inset: 0; display: grid; place-content: center; gap: 6px; text-align: center; color: var(--muted); font-size: .85rem;
+  background: repeating-linear-gradient(135deg, var(--background) 0 12px, var(--surface) 12px 24px); }
+.glimpse-host { font-family: monospace; color: var(--primary); font-size: 1rem; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 4px; }

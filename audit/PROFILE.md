@@ -1,0 +1,11 @@
+# Project profile — abhay-resume (2026-12-11)
+- Type: static personal portfolio / resume site (single page)
+- Web: React 18 + Vite 5 (JSX, no TypeScript), plain CSS; content in src/config/*.json
+- Mobile: none
+- Backend / API / auth / DB / BaaS: none
+- Payments: none · LLM usage: none
+- Third parties: Google Fonts; GoatCounter analytics + public counter (src/components/VisitCount.jsx, disabled while code empty); live iframes of 3 external sites and raw.githubusercontent.com images (src/components/Projects.jsx)
+- Hosting/CI: GitHub Pages via .github/workflows/deploy.yml (Actions: checkout, setup-node, upload/deploy-pages)
+- Personal data published: name, email, phone, LinkedIn, GitHub
+- Tests: none
+- Branch audited: add-visit-count (main + visit counter)

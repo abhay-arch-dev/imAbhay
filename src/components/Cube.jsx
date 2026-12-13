@@ -19,6 +19,7 @@ export default function Cube() {
     const down = (e) => {
       drag = true; lx = e.clientX; ly = e.clientY; vx = vy = 0;
       scene.setPointerCapture(e.pointerId); scene.classList.add('grabbing');
+      start();
     };
     const move = (e) => {
       if (!drag) return;
@@ -28,7 +29,7 @@ export default function Cube() {
       ry += vy; rx += vx;
     };
     const up = () => { drag = false; scene.classList.remove('grabbing'); };
-    const dbl = () => { rx = -20; ry = 0; vx = 0; vy = idle; };
+    const dbl = () => { rx = -20; ry = 0; vx = 0; vy = idle; start(); };
 
     scene.addEventListener('pointerdown', down);
     scene.addEventListener('pointermove', move);
@@ -36,19 +37,28 @@ export default function Cube() {
     scene.addEventListener('pointercancel', up);
     scene.addEventListener('dblclick', dbl);
 
+    // The loop runs only while the cube is on screen, and stops once it has
+    // settled when there is no idle spin (reduced motion).
+    let visible = true;
     const tick = () => {
+      raf = 0;
       if (!drag) {
         rx += vx; ry += vy;
         vx *= 0.95;
         vy += (idle - vy) * 0.03;
       }
       cube.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
-      raf = requestAnimationFrame(tick);
+      const settled = !drag && idle === 0 && Math.abs(vx) < 0.01 && Math.abs(vy) < 0.01;
+      if (visible && !settled) raf = requestAnimationFrame(tick);
     };
+    function start() { if (!raf && visible) raf = requestAnimationFrame(tick); }
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); });
+    io.observe(scene);
     tick();
 
     return () => {
       cancelAnimationFrame(raf);
+      io.disconnect();
       scene.removeEventListener('pointerdown', down);
       scene.removeEventListener('pointermove', move);
       scene.removeEventListener('pointerup', up);
@@ -58,7 +68,7 @@ export default function Cube() {
   }, []);
 
   return (
-    <div className="cube-wrap">
+    <div className="cube-wrap" aria-hidden="true">
       <div ref={sceneRef} className="cube-scene" title={content.cube.tooltip}>
         <div ref={cubeRef} className="cube">
           {profile.cubeFaces.slice(0, 6).map((f, i) => (
@@ -66,7 +76,7 @@ export default function Cube() {
           ))}
         </div>
       </div>
-      <p className="cube-hint">{content.cube.hint}</p>
+      {content.cube.hint && <p className="cube-hint">{content.cube.hint}</p>}
     </div>
   );
 }

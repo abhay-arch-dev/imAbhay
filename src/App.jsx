@@ -1,5 +1,3 @@
-import { useEffect } from 'react';
-import theme from './config/theme.json';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
 import About from './components/About.jsx';
@@ -13,9 +11,6 @@ import useTilt from './useTilt.js';
 
 export default function App() {
   useTilt();
-  useEffect(() => {
-    Object.entries(theme).forEach(([k, v]) => document.documentElement.style.setProperty(`--${k}`, v));
-  }, []);
   return (
     <>
       <div className="bg-grid" aria-hidden />
