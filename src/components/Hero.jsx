@@ -8,7 +8,7 @@ export default function Hero() {
       <div className="hero-text">
         <p className="hero-hi">{content.hero.greeting}</p>
         <h1>{profile.name}.</h1>
-        <h3>{profile.title}</h3>
+        <p className="hero-title">{profile.title}</p>
         <p className="hero-tag">{profile.tagline} · {profile.location}</p>
         <div className="hero-actions">
           <a className="btn" href="#contact">{content.hero.contactButton}</a>

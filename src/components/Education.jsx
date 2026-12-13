@@ -7,7 +7,7 @@ export default function Education() {
       <div className="grid">
         {education.map((e) => (
           <div key={e.degree} className="card">
-            <h4>{e.degree}</h4>
+            <h3>{e.degree}</h3>
             <p>{e.institute}</p>
             <p className="muted">{e.period}</p>
           </div>

@@ -10,7 +10,7 @@
     "githubButton": "GitHub"
   },
   "cube": {
-    "hint": "",
+    "hint": "Drag to spin",
     "tooltip": "Drag to spin · double-click to reset"
   },
   "sections": {
@@ -36,6 +36,9 @@
   "projects": {
     "linkLabel": "View on GitHub →",
     "liveLabel": "Live site ↗",
-    "previewLabel": "Live preview"
+    "previewLabel": "Live preview",
+    "pauseLabel": "Pause slideshow",
+    "playLabel": "Play slideshow",
+    "previewHint": "Hover or tap for live preview"
   }
 }
